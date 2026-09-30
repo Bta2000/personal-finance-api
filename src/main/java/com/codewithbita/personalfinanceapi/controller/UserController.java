@@ -24,4 +24,10 @@ public class UserController {
         UserModel.ResponseModel userModel = userService.getUser(id);
         return ResponseEntity.ok(userModel);
     }
+
+    @PostMapping("/delete-user/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.ok().build();
+    }
 }
