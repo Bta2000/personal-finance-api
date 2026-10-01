@@ -8,6 +8,7 @@ import com.codewithbita.personalfinanceapi.model.UserModel;
 import com.codewithbita.personalfinanceapi.repository.UserRepository;
 import com.codewithbita.personalfinanceapi.validator.UserValidator;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,10 +21,13 @@ public class UserService {
     private final UserValidator userValidator;
 
 
+    private final PasswordEncoder passwordEncoder;
+
     @Transactional(rollbackFor = Exception.class)
     public UserModel.ResponseModel createUser(UserModel.CreateUserModel user) {
         userValidator.createUserValidate(user);
         UserEntity userEntity = userMapper.createUserModelToEntity(user);
+        setPasswordEncoder(userEntity);
         userEntity = userRepository.save(userEntity);
         return userMapper.entityToResponseModel(userEntity);
     }
@@ -39,4 +43,9 @@ public class UserService {
         UserEntity userEntity = userRepository.findById(id).orElseThrow( () -> new UserNotFoundException(MessageCode.USER_NOT_FOUND));
         return userMapper.entityToResponseModel(userEntity);
     }
+
+    public void setPasswordEncoder(UserEntity userEntity) {
+        userEntity.setPassword(passwordEncoder.encode(userEntity.getPassword()));
+    }
+
 }
