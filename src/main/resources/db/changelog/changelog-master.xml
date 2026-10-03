@@ -25,4 +25,25 @@
             </column>
         </createTable>
     </changeSet>
+
+    <changeSet id="20261002-bita-0300" author="bita">
+        <createTable tableName="category" schemaName="personal_finance">
+            <column name="id" type="bigint" autoIncrement="true" remarks="شناسه دسته بندی">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)" remarks="عنوان دسته بندی">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category_type" type="varchar(255)" remarks="نوع دسته بندی">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="bigint" remarks="شناسه کاربر">
+                <constraints nullable="false"
+                             foreignKeyName="fk_category_user"
+                             referencedTableSchemaName="personal_finance"
+                             referencedTableName="users"
+                             referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
 </databaseChangeLog>
