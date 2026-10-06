@@ -46,4 +46,36 @@
             </column>
         </createTable>
     </changeSet>
+
+    <changeSet id="20261004-bita-1148" author="bita">
+        <createTable tableName="transactions" schemaName="personal_finance">
+            <column name="id" type="bigint" autoIncrement="true" remarks="شناسه تراکنش">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="amount" type="decimal(19,2)" remarks="مبلغ تراکنش">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="varchar(255)" remarks="توضیح"/>
+            <column name="transaction_date" type="date" remarks="تاریخ تراکنش">
+                <constraints nullable="false"/>
+            </column>
+            <column name="transaction_type" type="varchar(255)" remarks="نوع تراکنش">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category_id" type="bigint" remarks="شناسه دسته بندی">
+                <constraints nullable="false"
+                             foreignKeyName="fk_transaction_category"
+                             referencedTableSchemaName="personal_finance"
+                             referencedTableName="category"
+                             referencedColumnNames="id"/>
+            </column>
+            <column name="user_id" type="bigint" remarks="شناسه کاربر">
+                <constraints nullable="false"
+                             foreignKeyName="fk_transaction_user"
+                             referencedTableSchemaName="personal_finance"
+                             referencedTableName="users"
+                             referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
 </databaseChangeLog>
