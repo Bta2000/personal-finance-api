@@ -5,11 +5,15 @@ import com.codewithbita.personalfinanceapi.enums.MessageCode;
 import com.codewithbita.personalfinanceapi.exception.UserNotFoundException;
 import com.codewithbita.personalfinanceapi.mapper.TransactionMapper;
 import com.codewithbita.personalfinanceapi.model.TransactionModel;
+import com.codewithbita.personalfinanceapi.model.viewModel.MonthlySummaryViewModel;
+import com.codewithbita.personalfinanceapi.repository.MonthlySummaryRepository;
 import com.codewithbita.personalfinanceapi.repository.TransactionRepository;
 import com.codewithbita.personalfinanceapi.validator.TransactionValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +22,7 @@ public class TransactionService {
     private final TransactionRepository transactionRepository;
     private final TransactionMapper transactionMapper;
     private final TransactionValidator transactionValidator;
+    private final MonthlySummaryRepository monthlySummaryRepository;
 
     @Transactional(rollbackFor = Exception.class)
     public TransactionModel.ResponseTransaction createTransaction(TransactionModel.CreateTransaction transactionModel) {
@@ -43,4 +48,8 @@ public class TransactionService {
         transactionRepository.delete(entity);
     }
 
+    @Transactional(readOnly = true)
+    public List<MonthlySummaryViewModel> getMonthlySummary(TransactionModel.MonthlySummaryModel summaryModel) {
+        return monthlySummaryRepository.findMonthlySummary(summaryModel.getUserId(), summaryModel.getYear(), summaryModel.getMonth());
+    }
 }

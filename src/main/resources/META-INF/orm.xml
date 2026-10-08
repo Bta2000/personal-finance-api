@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<entity-mappings
+        xmlns="https://jakarta.ee/xml/ns/persistence/orm"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+            https://jakarta.ee/xml/ns/persistence/orm
+            https://jakarta.ee/xml/ns/persistence/orm_3_1.xsd"
+        version="3.1">
+
+    <named-native-query
+            name="MonthlySummaryViewModel.findMonthlySummary"
+            result-class="com.codewithbita.personalfinanceapi.model.viewModel.MonthlySummaryViewModel">
+
+        <query>
+            <![CDATA[
+                SELECT ROW_NUMBER() OVER ()                     AS id,
+       pft.user_id,
+       EXTRACT(YEAR FROM pft.transaction_date)  AS year,
+       EXTRACT(MONTH FROM pft.transaction_date) AS month,
+
+       COALESCE(
+               SUM(
+                       CASE
+                           WHEN pft.transaction_type = 'INCOME'
+                               THEN pft.amount
+                           ELSE 0
+                           END
+               ),
+               0
+       )                                        AS total_income,
+
+       COALESCE(
+               SUM(
+                       CASE
+                           WHEN pft.transaction_type = 'EXPENSE'
+                               THEN pft.amount
+                           ELSE 0
+                           END
+               ),
+               0
+       )                                        AS total_expense,
+
+       COALESCE(
+               SUM(
+                       CASE
+                           WHEN pft.transaction_type = 'INCOME'
+                               THEN pft.amount
+                           ELSE 0
+                           END
+               ),
+               0
+       )
+           -
+       COALESCE(
+               SUM(
+                       CASE
+                           WHEN pft.transaction_type = 'EXPENSE'
+                               THEN pft.amount
+                           ELSE 0
+                           END
+               ),
+               0
+       )                                        AS balance
+
+FROM personal_finance.transactions pft
+
+WHERE (case
+           when :userId = 0 then true
+           else pft.user_id = :userId
+    end)
+  and (
+    case
+        when :year = 0 then true
+        else EXTRACT(YEAR FROM pft.transaction_date) = :year
+        end
+    )
+  and (
+    case
+        when :month = 0 then true
+        else EXTRACT(MONTH FROM pft.transaction_date) = :month
+        end
+    )
+GROUP BY pft.user_id,
+         EXTRACT(YEAR FROM pft.transaction_date),
+         EXTRACT(MONTH FROM pft.transaction_date);
+            ]]>
+        </query>
+
+    </named-native-query>
+
+</entity-mappings>

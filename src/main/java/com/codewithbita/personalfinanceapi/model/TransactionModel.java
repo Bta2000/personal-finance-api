@@ -63,4 +63,20 @@ public class TransactionModel {
         private Long userId;
         // شناسه کاربر
     }
+
+    @Getter
+    @Setter
+    @Schema(name = "TransactionModel.MonthlySummaryModel")
+    public static class MonthlySummaryModel {
+
+        private Long userId = 0L;
+        // شناسه کاربر
+
+        private Integer year = 0;
+        // سال
+
+        private Integer month = 0;
+        // ماه
+
+    }
 }

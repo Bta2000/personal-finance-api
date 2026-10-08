@@ -30,4 +30,9 @@ public class TransactionController {
         transactionService.deleteTransaction(id);
         return ResponseEntity.ok().build();
     }
+
+    @PostMapping("/get-monthly-summary")
+    public ResponseEntity<?> getMonthlySummary(@Valid @RequestBody TransactionModel.MonthlySummaryModel model) {
+        return ResponseEntity.ok(transactionService.getMonthlySummary(model));
+    }
 }
