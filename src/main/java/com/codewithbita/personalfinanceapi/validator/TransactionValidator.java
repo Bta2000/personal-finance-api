@@ -12,6 +12,8 @@ import com.codewithbita.personalfinanceapi.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+
 @Component
 @RequiredArgsConstructor
 public class TransactionValidator {
@@ -26,6 +28,7 @@ public class TransactionValidator {
         validateNullValue(transaction, bindingException);
         categoryUserMatching(transaction, bindingException);
         validateTypeMatching(transaction, bindingException);
+        validateAmount(transaction, bindingException);
 
         if (!bindingException.getMessageCodes().isEmpty()) {
             throw bindingException;
@@ -103,6 +106,12 @@ public class TransactionValidator {
         userRepository.findById(id).orElseThrow(
                 () -> new UserNotFoundException(MessageCode.USER_NOT_FOUND)
         );
+    }
+
+    private void validateAmount(TransactionModel.CreateTransaction transaction, BindingException bindingException) {
+        if (transaction.getAmount() != null && transaction.getAmount().compareTo(BigDecimal.ZERO) <= 0) {
+            bindingException.addMessageCode(MessageCode.AMOUNT_NOT_VALID);
+        }
     }
 
 }
