@@ -78,4 +78,35 @@
             </column>
         </createTable>
     </changeSet>
+
+    <changeSet id="20261009-bita-0321" author="bita">
+        <createTable tableName="budget" schemaName="personal_finance">
+            <column name="id" type="bigint" autoIncrement="true" remarks="شناسه بودجه">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="amount" type="decimal(19,2)" remarks="مبلغ بودجه">
+                <constraints nullable="false"/>
+            </column>
+            <column name="year" type="integer" remarks="سال">
+                <constraints nullable="false"/>
+            </column>
+            <column name="month" type="integer" remarks="ماه">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category_id" type="bigint" remarks="شناسه دسته بندی">
+                <constraints nullable="true"
+                             foreignKeyName="fk_budget_category"
+                             referencedTableSchemaName="personal_finance"
+                             referencedTableName="category"
+                             referencedColumnNames="id"/>
+            </column>
+            <column name="user_id" type="bigint" remarks="شناسه کاربر">
+                <constraints nullable="false"
+                             foreignKeyName="fk_budget_user"
+                             referencedTableSchemaName="personal_finance"
+                             referencedTableName="users"
+                             referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
 </databaseChangeLog>
