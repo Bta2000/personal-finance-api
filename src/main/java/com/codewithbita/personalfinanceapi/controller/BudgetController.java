@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequiredArgsConstructor
 public class BudgetController {
@@ -29,5 +31,11 @@ public class BudgetController {
     public ResponseEntity<?> deleteBudget(@PathVariable Long id) {
         budgetService.deleteBudget(id);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/Represent-remain-percent-budget/{budgetId}")
+    public ResponseEntity<?> findRemindAndPercentAmount(@PathVariable Long budgetId) {
+        Map<String, Object> result = budgetService.findRemindAndPercentAmount(budgetId);
+        return ResponseEntity.ok(result);
     }
 }
