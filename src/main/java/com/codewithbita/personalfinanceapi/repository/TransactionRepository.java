@@ -12,14 +12,14 @@ import java.time.LocalDate;
 public interface TransactionRepository extends JpaRepository<TransactionEntity, Long> {
 
     @Query("""
-    SELECT COALESCE(SUM(te.amount), 0)
-    FROM TransactionEntity te
-    WHERE te.userId = :userId
-      AND te.categoryId = :categoryId
-      AND te.transactionDate >= :startDate
-      AND te.transactionDate < :endDate
-      AND te.transactionType = :transactionType
-    """)
+            SELECT COALESCE(SUM(te.amount), 0)
+            FROM TransactionEntity te
+            WHERE te.userId = :userId\s
+               AND (:categoryId IS NULL OR te.categoryId = :categoryId)
+              AND te.transactionDate >= :startDate
+              AND te.transactionDate < :endDate
+              AND te.transactionType = :transactionType
+           \s""")
     BigDecimal calculateAllAmountInDateRangeByUserIdAndCategoryId(
             @Param("userId") Long userId,
             @Param("categoryId") Long categoryId,

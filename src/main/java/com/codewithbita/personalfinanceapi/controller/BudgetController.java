@@ -35,7 +35,7 @@ public class BudgetController {
 
     @GetMapping("/Represent-remain-percent-budget/{budgetId}")
     public ResponseEntity<?> findRemindAndPercentAmount(@PathVariable Long budgetId) {
-        Map<String, Object> result = budgetService.findRemindAndPercentAmount(budgetId);
+        BudgetModel.ResponseRemindAndPercentAmount result = budgetService.findRemindAndPercentAmount(budgetId);
         return ResponseEntity.ok(result);
     }
 }

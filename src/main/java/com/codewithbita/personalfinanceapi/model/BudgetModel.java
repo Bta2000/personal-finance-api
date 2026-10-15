@@ -57,4 +57,16 @@ public class BudgetModel {
         private Long userId;
         // صاحب بودجه
     }
+
+    @Getter
+    @Setter
+    @Schema(name = "ResponseRemindAndPercentAmount")
+    public static class ResponseRemindAndPercentAmount {
+
+        private BigDecimal budgetAmount;
+        private BigDecimal spentAmount;
+        private BigDecimal remainingAmount;
+        private BigDecimal percent;
+
+    }
 }

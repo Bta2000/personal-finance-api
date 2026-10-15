@@ -54,20 +54,13 @@ public class BudgetService {
         budgetRepository.delete(entity);
     }
 
-    @Transactional(rollbackFor = Exception.class)
-    public Map<String, Object> findRemindAndPercentAmount(Long budgetId) {
+    @Transactional(readOnly = true)
+    public BudgetModel.ResponseRemindAndPercentAmount findRemindAndPercentAmount(Long budgetId) {
 
         BudgetEntity budget = budgetRepository.findById(budgetId).orElseThrow(
                 () -> new UserNotFoundException(MessageCode.BUDGET_NOT_FOUND)
         );
 
-        if (budget.getCategoryId() == null) {
-            BindingException exception = new BindingException();
-            exception.addMessageCode(
-                    MessageCode.BUDGET_CATEGORY_REQUIRED_FOR_STATUS
-            );
-            throw exception;
-        }
 
         YearMonth yearMonth = YearMonth.of(budget.getYear(), budget.getMonth());
         LocalDate startDate = yearMonth.atDay(1);
@@ -76,10 +69,6 @@ public class BudgetService {
         TransactionType expense = TransactionType.EXPENSE;
 
         BigDecimal spentAmount = transactionRepository.calculateAllAmountInDateRangeByUserIdAndCategoryId(budget.getUserId(), budget.getCategoryId(), startDate, endDate, expense);
-
-        if (spentAmount == null) {
-            spentAmount = BigDecimal.ZERO;
-        }
 
         BigDecimal budgetAmount = budget.getAmount();
 
@@ -90,12 +79,12 @@ public class BudgetService {
                 .multiply(BigDecimal.valueOf(100))
                 .divide(budgetAmount, 2, RoundingMode.HALF_UP);
 
-        Map<String, Object> parameters = new HashMap<>();
-        parameters.put("budgetAmount", budgetAmount);
-        parameters.put("spentAmount", spentAmount);
-        parameters.put("remainingAmount", remainingAmount);
-        parameters.put("percent", percent);
+        BudgetModel.ResponseRemindAndPercentAmount response = new BudgetModel.ResponseRemindAndPercentAmount();
+        response.setBudgetAmount(budgetAmount);
+        response.setRemainingAmount(remainingAmount);
+        response.setSpentAmount(spentAmount);
+        response.setPercent(percent);
 
-        return parameters;
+        return response;
     }
 }
