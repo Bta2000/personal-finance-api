@@ -3,7 +3,6 @@ package com.codewithbita.personalfinanceapi.service;
 import com.codewithbita.personalfinanceapi.entity.BudgetEntity;
 import com.codewithbita.personalfinanceapi.enums.MessageCode;
 import com.codewithbita.personalfinanceapi.enums.TransactionType;
-import com.codewithbita.personalfinanceapi.exception.BindingException;
 import com.codewithbita.personalfinanceapi.exception.UserNotFoundException;
 import com.codewithbita.personalfinanceapi.mapper.BudgetMapper;
 import com.codewithbita.personalfinanceapi.model.BudgetModel;
@@ -18,8 +17,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.YearMonth;
-import java.util.HashMap;
-import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
