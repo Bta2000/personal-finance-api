@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Schema(name = "TransactionModel")
 @Getter
@@ -62,6 +63,9 @@ public class TransactionModel {
 
         private Long userId;
         // شناسه کاربر
+
+        // check budget necessity
+        private List<BudgetCheckResult> budgetChecks;
     }
 
     @Getter

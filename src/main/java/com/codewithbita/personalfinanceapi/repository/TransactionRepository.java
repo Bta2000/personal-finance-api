@@ -27,4 +27,17 @@ public interface TransactionRepository extends JpaRepository<TransactionEntity, 
             @Param("endDate") LocalDate endDate,
             @Param("transactionType") TransactionType transactionType
     );
+
+    @Query(value =
+            "select COALESCE(SUM(te.amount), 0)" +
+                    " from TransactionEntity te" +
+                    " where te.userId = :userId" +
+                    " and  te.transactionDate >= :startDate " +
+                    " and te.transactionDate < :endDate " +
+                    " and te.transactionType = :transactionType")
+    BigDecimal calculateAllAmountInDateRangeByUserIdForAllCategory(
+                                                     @Param("userId") Long userId,
+                                                     @Param("startDate") LocalDate startDate,
+                                                     @Param("endDate") LocalDate endDate,
+                                                     @Param("transactionType") TransactionType transactionType);
 }
