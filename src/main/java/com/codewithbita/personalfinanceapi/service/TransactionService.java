@@ -23,6 +23,7 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Slf4j
@@ -83,6 +84,10 @@ public class TransactionService {
         List<BudgetEntity> budgets =
                 budgetRepository.findByUserIdAndYearAndMonth(
                         transaction.getUserId(), year, month);
+
+        if (budgets.isEmpty()) {
+            return Collections.emptyList();
+        }
 
         YearMonth yearMonth = YearMonth.of(year, month);
         LocalDate startDate = yearMonth.atDay(1);
